@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">The Café | Coffee, Brunch &amp; Good Vibes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0e0b09;--bg-soft:#171210;--card:rgba(255,255,255,.06);--card-strong:rgba(255,255,255,.09);--text:#f7f2ed;--muted:#c7b8ab;--line:rgba(255,255,255,.11);--accent:#e9a35b;--accent-2:#ffcf8c;--accent-dark:#a46223;--green:#7fd6a3;--shadow:0 20px 60px rgba(0,0,0,.35);--radius:24px;--radius-sm:16px;--max:1200px;}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top left, rgba(233,163,91,.18), transparent 35%),radial-gradient(circle at 85% 15%, rgba(255,207,140,.12), transparent 28%),linear-gradient(180deg, #120e0c 0%, #0e0b09 100%);color:var(--text);overflow-x:hidden;}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(var(--max), calc(100% - 2rem));margin-inline:auto}
+    .section{padding:92px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:.55rem;color:var(--accent-2);background:rgba(255,207,140,.08);border:1px solid rgba(255,207,140,.18);border-radius:999px;padding:.55rem .9rem;font-size:.88rem;letter-spacing:.02em;}
+    .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 18px rgba(233,163,91,.8);}
+    h1,h2,h3,.serif{font-family:"Playfair Display",serif;line-height:1.05}
+    h1{font-size:clamp(2.8rem, 7vw, 5.5rem);letter-spacing:-.03em}
+    h2{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.03em}
+    h3{font-size:1.35rem}
+    p{color:var(--muted);line-height:1.75}
+    .lead{font-size:1.06rem;max-width:60ch}
+    .grid{display:grid;gap:1.25rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;padding:1rem 1.2rem;border-radius:999px;font-weight:700;transition:.25s ease;cursor:pointer;border:1px solid transparent;white-space:nowrap;}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#2a180b;box-shadow:0 14px 34px rgba(233,163,91,.25);}
+    .btn-primary:hover{transform:translateY(-2px);filter:saturate(1.08)}
+    .btn-secondary{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text);backdrop-filter:blur(12px);}
+    .btn-secondary:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+    .btn-sm{padding:.8rem 1rem;font-size:.94rem}
+    header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:.3s ease;}
+    .nav-wrap{width:min(var(--max), calc(100% - 1rem));margin:12px auto 0;background:rgba(17,13,11,.5);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(16px);box-shadow:0 10px 40px rgba(0,0,0,.14);border-radius:20px;padding:.9rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+    header.scrolled .nav-wrap{background:rgba(17,13,11,.75);box-shadow:0 16px 40px rgba(0,0,0,.26);}
+    .brand{display:flex;align-items:center;gap:.85rem;font-weight:800;letter-spacing:.02em}
+    .brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#2a180b;display:grid;place-items:center;font-size:1.05rem;box-shadow:0 10px 20px rgba(233,163,91,.22);flex:0 0 auto;}
+    nav ul{list-style:none;display:flex;align-items:center;gap:1.2rem;}
+    nav a{color:#eadfd5;font-size:.95rem;font-weight:600;opacity:.92;transition:.25s ease;}
+    nav a:hover{color:var(--accent-2)}
+    .nav-actions{display:flex;align-items:center;gap:.75rem}
+    .menu-toggle{display:none;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer;}
+    .mobile-menu{display:none;width:min(var(--max), calc(100% - 1rem));margin:.7rem auto 0;background:rgba(17,13,11,.92);border:1px solid var(--line);border-radius:20px;padding:1rem;box-shadow:var(--shadow);}
+    .mobile-menu a{display:block;padding:.95rem 1rem;border-radius:14px;color:var(--text);font-weight:600}
+    .mobile-menu a:hover{background:rgba(255,255,255,.05)}
+    .mobile-menu.open{display:block}
+    .hero{position:relative;padding:150px 0 90px;overflow:hidden;}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:2rem;align-items:center;}
+    .hero-copy{position:relative;z-index:2}
+    .hero-copy p{margin-top:1.25rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.6rem}
+    .hero-points{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.7rem}
+    .hero-points .chip{display:inline-flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:.8rem 1rem;color:#ecdccf;font-weight:600;}
+    .hero-visual{position:relative;min-height:560px;}
+    .hero-card-main{position:absolute;inset:40px 0 0 70px;border-radius:32px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow);background:linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.35)),url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;}
+    .hero-card-main::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg, transparent, rgba(0,0,0,.68));}
+    .hero-floating{position:absolute;background:rgba(15,11,9,.78);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);border-radius:22px;box-shadow:var(--shadow);padding:1rem;animation:float 6s ease-in-out infinite;}
+    .hero-floating.one{left:0;top:110px;width:210px}
+    .hero-floating.two{right:0;top:40px;width:210px;animation-delay:1.2s}
+    .hero-floating.three{right:30px;bottom:10px;width:230px;animation-delay:2s}
+    .tag{display:inline-block;padding:.35rem .65rem;border-radius:999px;background:rgba(127,214,163,.1);border:1px solid rgba(127,214,163,.25);color:#a7f0c4;font-size:.78rem;font-weight:700;margin-bottom:.65rem}
+    .hero-floating h4{font-size:1rem;margin-bottom:.35rem}
+    .hero-floating p{font-size:.92rem;line-height:1.55}
+    .mini-stat{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .mini-stat strong{font-size:1.55rem;color:var(--accent-2)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:2rem;}
+    .section-head p{max-width:58ch}
+    .features{grid-template-columns:repeat(3,1fr);}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem;box-shadow:var(--shadow);}
+    .feature-card{padding:1.5rem;transition:.28s ease;}
+    .feature-card:hover{transform:translateY(-6px);border-color:rgba(255,207,140,.22)}
+    .icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg, rgba(233,163,91,.18), rgba(255,207,140,.1));border:1px solid rgba(255,207,140,.16);margin-bottom:1rem;}
+    .menu-wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:1.5rem;align-items:start;}
+    .tabs{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem}
+    .tab{border:none;cursor:pointer;padding:.85rem 1rem;border-radius:999px;font-weight:700;background:rgba(255,255,255,.05);color:#ecdccf;border:1px solid var(--line);transition:.25s ease;}
+    .tab.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#2a180b;border-color:transparent;}
+    .menu-panel{display:none;grid-template-columns:repeat(2,1fr);gap:1rem;}
+    .menu-panel.active{display:grid}
+    .menu-item{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));border:1px solid var(--line);border-radius:22px;padding:1.2rem;transition:.25s ease;}
+    .menu-item:hover{transform:translateY(-4px);border-color:rgba(255,207,140,.2)}
+    .menu-top{display:flex;align-items:start;justify-content:space-between;gap:1rem;margin-bottom:.55rem}
+    .price{color:var(--accent-2);font-weight:800}
+    .badge{display:inline-flex;align-items:center;gap:.45rem;font-size:.76rem;font-weight:800;color:#2a180b;background:linear-gradient(135deg,var(--accent),var(--accent-2));padding:.42rem .7rem;border-radius:999px;margin-top:1rem}
+    .menu-side{position:sticky;top:110px;background:linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.2)),url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;min-height:520px;border-radius:30px;border:1px solid rgba(255,255,255,.12);overflow:hidden;box-shadow:var(--shadow);}
+    .menu-side-content{position:absolute;inset:auto 0 0 0;padding:1.5rem;background:linear-gradient(180deg, transparent, rgba(0,0,0,.82));}
+    .menu-side .eyebrow{margin-bottom:.85rem}
+    .gallery{grid-template-columns:1.1fr .9fr .9fr;grid-auto-rows:220px;}
+    .gallery-card{position:relative;overflow:hidden;border-radius:28px;border:1px solid var(--line);box-shadow:var(--shadow);}
+    .gallery-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+    .gallery-card:hover img{transform:scale(1.06)}
+    .gallery-card .overlay{position:absolute;inset:auto 0 0 0;padding:1.2rem;background:linear-gradient(180deg, transparent, rgba(0,0,0,.72));}
+    .gallery-card.large{grid-row:span 2}
+    .gallery-card p{color:#eaddd3}
+    .reviews{grid-template-columns:repeat(3,1fr);}
+    .review-card{padding:1.4rem;display:flex;flex-direction:column;gap:.9rem}
+    .stars{color:var(--accent-2);letter-spacing:.15em}
+    .review-meta{display:flex;align-items:center;gap:.85rem;margin-top:auto}
+    .avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#2a180b;font-weight:900;display:grid;place-items:center}
+    .visit{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+    .visit-card{min-height:100%;padding:1.5rem;border-radius:28px;background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));border:1px solid var(--line);box-shadow:var(--shadow);}
+    .map-card{position:relative;overflow:hidden;background:radial-gradient(circle at 15% 15%, rgba(255,207,140,.15), transparent 30%),linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));}
+    .map-grid{margin-top:1rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+    .tiny{padding:1rem;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+    .list{list-style:none;margin-top:1rem;display:grid;gap:.85rem}
+    .list li{display:flex;gap:.8rem;color:#ecdccf;line-height:1.6}
+    .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));margin-top:.48rem;flex:0 0 auto}
+    .cta{position:relative;overflow:hidden}
+    .cta::before,.cta::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);opacity:.38;pointer-events:none;}
+    .cta::before{width:180px;height:180px;background:rgba(233,163,91,.28);right:-30px;top:-40px;}
+    .cta::after{width:150px;height:150px;background:rgba(127,214,163,.14);left:-20px;bottom:-30px;}
+    form{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.2rem}
+    .field{display:flex;flex-direction:column;gap:.55rem}
+    .field.full{grid-column:1/-1}
+    label{font-size:.92rem;color:#eadfd5;font-weight:600}
+    input,select,textarea{width:100%;padding:1rem 1rem;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);font:inherit;outline:none;transition:.2s ease;}
+    input:focus,select:focus,textarea:focus{border-color:rgba(255,207,140,.34);box-shadow:0 0 0 4px rgba(255,207,140,.08);}
+    textarea{min-height:140px;resize:vertical}
+    .form-note{font-size:.9rem;color:var(--muted)}
+    .success{display:none;margin-top:1rem;padding:1rem 1.1rem;border-radius:16px;background:rgba(127,214,163,.1);border:1px solid rgba(127,214,163,.25);color:#b8f2cf;font-weight:700}
+    .success.show{display:block}
+    footer{padding:26px 0 36px;border-top:1px solid rgba(255,255,255,.08);margin-top:24px}
+    .footer-grid{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .footer-links{display:flex;gap:1rem;flex-wrap:wrap;color:#dccbbd}
+    .reveal{opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.2,.7,.2,1)}
+    .reveal.show{opacity:1;transform:none}
+    .bg-blur{position:absolute;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none}
+    .bg-blur.one{width:220px;height:220px;background:rgba(233,163,91,.28);left:-30px;top:120px}
+    .bg-blur.two{width:260px;height:260px;background:rgba(127,214,163,.08);right:-80px;bottom:40px}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+    /* ADMIN STYLES */
+    .admin-fab{display:none;}
+    .admin-overlay{display:none;position:fixed;inset:0;z-index:9100;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);align-items:center;justify-content:center;}
+    .admin-overlay.open{display:flex}
+    .admin-login{background:#1a1310;border:1px solid rgba(255,207,140,.2);border-radius:28px;padding:2.5rem;width:min(420px,90vw);box-shadow:0 32px 80px rgba(0,0,0,.6);}
+    .admin-login h2{font-size:1.8rem;margin-bottom:.5rem}
+    .admin-login > p{margin-bottom:1.6rem;font-size:.95rem}
+    .al-field{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem}
+    .al-field label{font-size:.9rem;color:#eadfd5;font-weight:600}
+    .al-field input{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;color:var(--text);font:inherit;outline:none;transition:.2s}
+    .al-field input:focus{border-color:rgba(255,207,140,.4)}
+    .al-err{color:#f87171;font-size:.88rem;margin-top:.5rem;display:none}
+    .admin-panel{display:none;background:#140f0c;border:1px solid rgba(255,207,140,.15);border-radius:28px;width:min(920px,96vw);max-height:90vh;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7);flex-direction:column;}
+    .admin-panel.visible{display:flex}
+    .ap-header{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 1.8rem;border-bottom:1px solid rgba(255,255,255,.08);flex:0 0 auto;}
+    .ap-header h3{font-size:1.3rem;font-family:"Playfair Display",serif}
+    .ap-close{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1.1rem;display:grid;place-items:center;}
+    .ap-close:hover{background:rgba(255,80,80,.15);border-color:rgba(255,80,80,.3)}
+    .ap-body{display:flex;flex:1;overflow:hidden;}
+    .ap-sidebar{width:195px;flex:0 0 auto;border-right:1px solid rgba(255,255,255,.08);padding:1rem .75rem;display:flex;flex-direction:column;gap:.35rem;}
+    .ap-tab{display:flex;align-items:center;gap:.7rem;padding:.75rem 1rem;border-radius:14px;border:none;background:transparent;color:#c7b8ab;font:600 .9rem/1 Inter,sans-serif;cursor:pointer;text-align:left;transition:.2s;width:100%;}
+    .ap-tab:hover{background:rgba(255,255,255,.06);color:var(--text)}
+    .ap-tab.active{background:rgba(255,207,140,.1);color:var(--accent-2);border:1px solid rgba(255,207,140,.18);}
+    .ap-content{flex:1;overflow-y:auto;padding:1.5rem;}
+    .ap-section{display:none}
+    .ap-section.active{display:block}
+    .ap-section h4{font-family:"Playfair Display",serif;font-size:1.2rem;margin-bottom:1.2rem;color:var(--accent-2);}
+    .af{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1rem}
+    .af label{font-size:.78rem;color:#b0a090;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+    .af input,.af select,.af textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:.75rem .9rem;color:var(--text);font:inherit;outline:none;transition:.2s;}
+    .af input:focus,.af select:focus,.af textarea:focus{border-color:rgba(255,207,140,.35);background:rgba(255,207,140,.04);}
+    .af textarea{min-height:80px;resize:vertical}
+    .af-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+    .ap-save{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#2a180b;border:none;border-radius:14px;padding:.85rem 1.5rem;font:700 .95rem Inter,sans-serif;cursor:pointer;margin-top:1rem;transition:.2s ease;}
+    .ap-save:hover{filter:saturate(1.1);transform:translateY(-1px)}
+    .ap-saved{color:#7fd6a3;font-size:.88rem;margin-top:.6rem;display:none;font-weight:600}
+    .met-tabs{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap;}
+    .met{padding:.55rem .9rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:#c7b8ab;font:600 .82rem Inter,sans-serif;cursor:pointer;transition:.2s;}
+    .met.active{background:rgba(255,207,140,.12);color:var(--accent-2);border-color:rgba(255,207,140,.3);}
+    .mi-list{display:grid;gap:.75rem}
+    .mi-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1rem;}
+    .mi-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+    .mi-head span{font-weight:700;color:#eadfd5;font-size:.9rem}
+    .del-btn{background:rgba(255,60,60,.1);border:1px solid rgba(255,60,60,.2);color:#f87171;border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:.85rem;display:grid;place-items:center;transition:.15s;}
+    .del-btn:hover{background:rgba(255,60,60,.22)}
+    .add-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;background:rgba(127,214,163,.08);border:1px dashed rgba(127,214,163,.3);color:#7fd6a3;border-radius:14px;padding:.8rem 1rem;font:600 .9rem Inter,sans-serif;cursor:pointer;margin-top:.75rem;width:100%;transition:.2s;}
+    .add-btn:hover{background:rgba(127,214,163,.14)}
+    .ri-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1rem;margin-bottom:.75rem;}
+    .ri-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+    .hours-grid{display:grid;gap:.65rem}
+    .hr-row{display:grid;grid-template-columns:130px 1fr 1fr;gap:.75rem;align-items:center}
+    .hr-row > span{color:#eadfd5;font-weight:600;font-size:.88rem}
+    @media(max-width:1024px){.hero-grid,.menu-wrap,.visit{grid-template-columns:1fr}.hero-visual{min-height:500px}.menu-side{position:relative;top:auto;min-height:420px;order:-1}.features,.reviews{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.gallery-card.large{grid-row:span 1}}
+    @media(max-width:780px){.section{padding:76px 0}.nav-desktop,.nav-actions .btn{display:none}.menu-toggle{display:grid;place-items:center}.hero{padding:132px 0 76px}.hero-visual{min-height:420px}.hero-card-main{inset:30px 0 0 26px}.hero-floating.one{left:0;top:24px}.hero-floating.two{right:0;top:0}.hero-floating.three{right:10px;bottom:0}.features,.reviews,.gallery,.menu-panel,.map-grid,form{grid-template-columns:1fr}.section-head{flex-direction:column;align-items:start}.nav-wrap{padding:.8rem .85rem}.ap-sidebar{width:165px}}
+    .bk-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1rem;margin-bottom:.75rem;position:relative;}
+    .bk-card.new-booking{border-color:rgba(127,214,163,.35);background:rgba(127,214,163,.05);}
+    .bk-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.75rem;}
+    .bk-name{font-weight:700;color:#eadfd5;font-size:1rem;}
+    .bk-date{font-size:.8rem;color:var(--muted);margin-top:.2rem;}
+    .bk-badge{display:inline-block;padding:.28rem .65rem;border-radius:999px;font-size:.72rem;font-weight:700;}
+    .bk-badge.new{background:rgba(127,214,163,.15);border:1px solid rgba(127,214,163,.3);color:#7fd6a3;}
+    .bk-badge.seen{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--muted);}
+    .bk-details{display:grid;grid-template-columns:1fr 1fr;gap:.4rem .75rem;margin-bottom:.75rem;}
+    .bk-detail{font-size:.84rem;color:var(--muted);}
+    .bk-detail strong{color:#eadfd5;display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.1rem;}
+    .bk-notes{font-size:.84rem;color:var(--muted);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:.6rem .8rem;margin-bottom:.75rem;}
+    .bk-actions{display:flex;gap:.5rem;}
+    .bk-seen-btn{background:rgba(255,207,140,.08);border:1px solid rgba(255,207,140,.2);color:var(--accent-2);border-radius:8px;padding:.4rem .8rem;font:600 .78rem Inter,sans-serif;cursor:pointer;transition:.15s;}
+    .bk-seen-btn:hover{background:rgba(255,207,140,.16);}
+    .stat-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:.75rem 1rem;min-width:90px;text-align:center;}
+    .stat-box strong{display:block;font-size:1.5rem;color:var(--accent-2);}
+    .stat-box span{font-size:.76rem;color:var(--muted);}
+    .stat-box.highlight strong{color:#7fd6a3;}
+
+    /* ── CART & ORDER SYSTEM ── */
+    .menu-item{cursor:pointer;position:relative;}
+    .menu-item.selected{border-color:rgba(233,163,91,.6)!important;background:linear-gradient(180deg,rgba(233,163,91,.1),rgba(233,163,91,.05))!important;}
+    .item-qty-row{display:flex;align-items:center;justify-content:space-between;margin-top:.75rem;}
+    .qty-ctrl{display:none;align-items:center;gap:.5rem;}
+    .menu-item.selected .qty-ctrl{display:flex;}
+    .qty-btn{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,207,140,.35);background:rgba(255,207,140,.08);color:var(--accent-2);font-size:1rem;cursor:pointer;display:grid;place-items:center;transition:.15s;flex:0 0 auto;}
+    .qty-btn:hover{background:rgba(255,207,140,.2);}
+    .qty-num{font-weight:700;color:var(--accent-2);min-width:18px;text-align:center;}
+    .add-indicator{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#2a180b;font-size:.7rem;font-weight:900;display:none;place-items:center;position:absolute;top:10px;right:10px;}
+    .menu-item.selected .add-indicator{display:grid;}
+
+    /* floating cart bar */
+    .cart-bar{
+      position:fixed;bottom:0;left:0;right:0;z-index:8000;
+      background:linear-gradient(135deg,#1e1208,#2a1a0a);
+      border-top:1px solid rgba(255,207,140,.25);
+      padding:1rem 1.5rem;
+      display:none;align-items:center;justify-content:space-between;gap:1rem;
+      box-shadow:0 -8px 32px rgba(0,0,0,.5);
+      flex-wrap:wrap;
+    }
+    .cart-bar.visible{display:flex;}
+    .cart-bar-info{display:flex;align-items:center;gap:.85rem;}
+    .cart-count{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#2a180b;font-weight:900;display:grid;place-items:center;font-size:.9rem;flex:0 0 auto;}
+    .cart-bar-text strong{color:var(--text);display:block;font-size:.95rem;}
+    .cart-bar-text span{color:var(--muted);font-size:.82rem;}
+    .cart-bar-btn{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#2a180b;border:none;border-radius:999px;padding:.85rem 1.5rem;font:700 .95rem Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:.2s;}
+    .cart-bar-btn:hover{filter:saturate(1.1);transform:translateY(-1px);}
+
+    /* cart drawer overlay */
+    .cart-overlay{display:none;position:fixed;inset:0;z-index:8500;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);}
+    .cart-overlay.open{display:flex;align-items:flex-end;justify-content:center;}
+    @media(min-width:600px){.cart-overlay.open{align-items:center;}}
+    .cart-drawer{
+      background:#1a1108;border:1px solid rgba(255,207,140,.18);
+      border-radius:28px 28px 0 0;width:100%;max-width:520px;
+      max-height:90vh;overflow-y:auto;
+      padding:1.5rem;box-shadow:0 -20px 60px rgba(0,0,0,.6);
+    }
+    @media(min-width:600px){.cart-drawer{border-radius:28px;}}
+    .cart-drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;}
+    .cart-drawer-head h3{font-family:"Playfair Display",serif;font-size:1.3rem;}
+    .cart-close{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:1rem;display:grid;place-items:center;}
+    .cart-close:hover{background:rgba(255,80,80,.15);}
+    .cart-items-list{display:grid;gap:.6rem;margin-bottom:1.2rem;}
+    .ci-row{display:flex;align-items:center;gap:.85rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:.75rem;}
+    .ci-info{flex:1;}
+    .ci-info strong{color:#eadfd5;font-size:.9rem;display:block;}
+    .ci-info span{color:var(--muted);font-size:.8rem;}
+    .ci-price{color:var(--accent-2);font-weight:700;font-size:.9rem;white-space:nowrap;}
+    .ci-qty{display:flex;align-items:center;gap:.4rem;}
+    .cart-total-row{display:flex;justify-content:space-between;align-items:center;padding:.85rem 0;border-top:1px solid rgba(255,255,255,.08);margin-bottom:1rem;}
+    .cart-total-row strong{color:#eadfd5;}
+    .cart-total-row span{color:var(--accent-2);font-weight:800;font-size:1.15rem;}
+
+    /* order form inside drawer */
+    .order-form-section{display:none;}
+    .order-form-section.visible{display:block;}
+    .order-form-section h4{font-family:"Playfair Display",serif;font-size:1.1rem;margin-bottom:1rem;color:var(--accent-2);}
+    .of{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.85rem;}
+    .of label{font-size:.8rem;color:#b0a090;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+    .of input,.of select,.of textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:.75rem .9rem;color:var(--text);font:inherit;outline:none;transition:.2s;}
+    .of input:focus,.of select:focus{border-color:rgba(255,207,140,.35);}
+    .order-submit-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#2a180b;border:none;border-radius:14px;padding:1rem;font:700 1rem Inter,sans-serif;cursor:pointer;transition:.2s;margin-top:.5rem;}
+    .order-submit-btn:hover{filter:saturate(1.1);}
+    .order-success{display:none;text-align:center;padding:1.5rem 1rem;}
+    .order-success .ok-icon{font-size:3rem;margin-bottom:.75rem;}
+    .order-success h3{font-family:"Playfair Display",serif;font-size:1.4rem;margin-bottom:.5rem;}
+    .order-success p{font-size:.9rem;}
+
+    /* admin orders tab */
+    .ord-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1rem;margin-bottom:.75rem;}
+    .ord-card.ord-new{border-color:rgba(233,163,91,.35);background:rgba(233,163,91,.04);}
+    .ord-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.75rem;}
+    .ord-title{font-weight:700;color:#eadfd5;font-size:.95rem;}
+    .ord-time{font-size:.78rem;color:var(--muted);margin-top:.15rem;}
+    .ord-badge{display:inline-block;padding:.28rem .65rem;border-radius:999px;font-size:.72rem;font-weight:700;}
+    .ord-badge.new{background:rgba(233,163,91,.15);border:1px solid rgba(233,163,91,.3);color:var(--accent-2);}
+    .ord-badge.seen{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--muted);}
+    .ord-items{margin-bottom:.75rem;}
+    .ord-item-row{display:flex;justify-content:space-between;font-size:.85rem;padding:.25rem 0;border-bottom:1px solid rgba(255,255,255,.05);}
+    .ord-item-row:last-child{border:none;}
+    .ord-item-row span{color:#eadfd5;}
+    .ord-item-row em{color:var(--accent-2);font-style:normal;font-weight:700;}
+    .ord-footer{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;}
+    .ord-total{color:var(--accent-2);font-weight:800;}
+    .ord-actions{display:flex;gap:.5rem;}
+    .ord-btn{border-radius:8px;padding:.4rem .8rem;font:600 .78rem Inter,sans-serif;cursor:pointer;transition:.15s;border:1px solid;}
+    .ord-btn.seen-btn{background:rgba(255,207,140,.08);border-color:rgba(255,207,140,.2);color:var(--accent-2);}
+    .ord-btn.seen-btn:hover{background:rgba(255,207,140,.18);}
+    .ord-btn.del-btn-o{background:rgba(255,60,60,.08);border-color:rgba(255,60,60,.2);color:#f87171;}
+    .ord-btn.del-btn-o:hover{background:rgba(255,60,60,.2);}
+    @media(max-width:640px){.ap-body{flex-direction:column}.ap-sidebar{width:100%;flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid rgba(255,255,255,.08);padding:.6rem;}.ap-tab{white-space:nowrap}}
+    @media(max-width:560px){.container{width:min(var(--max), calc(100% - 1rem))}.hero-visual{min-height:360px}.hero-card-main{inset:62px 0 0 14px}.hero-floating{padding:.85rem;border-radius:18px}.hero-floating.one,.hero-floating.two,.hero-floating.three{width:170px}.brand span:last-child{display:inline;font-size:.9rem}.card,.visit-card{padding:1.1rem}h1{font-size:clamp(2.4rem, 10vw, 3.2rem)}}
+  </style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="site-loader" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(14,11,9,.95);align-items:center;justify-content:center;flex-direction:column;gap:1rem;">
+  <div style="width:48px;height:48px;border:3px solid rgba(255,207,140,.2);border-top-color:#ffcf8c;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+  <p style="color:#c7b8ab;font-size:.95rem;">Loading cafe data...</p>
+</div>
+<style>@keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}</style>
+
+<!-- Secret invisible tap zone top-left corner -->
+<div id="secretZone" style="position:fixed;top:0;left:0;width:44px;height:44px;z-index:8999;cursor:default;-webkit-tap-highlight-color:transparent;"></div>
+
+<!-- Admin Overlay -->
+<div class="admin-overlay" id="adminOverlay">
+
+  <!-- Login -->
+  <div class="admin-login" id="adminLogin">
+    <h2>Admin Panel</h2>
+    <p>Enter your password to manage café content.</p>
+    <div class="al-field">
+      <label>Password</label>
+      <input type="password" id="adminPw" placeholder="Enter password" />
+    </div>
+    <div class="al-err" id="loginErr">Incorrect password. Please try again.</div>
+    <div style="display:flex;gap:.8rem;margin-top:1.2rem">
+      <button class="btn btn-primary" id="loginBtn">Login</button>
+      <button class="btn btn-secondary" id="loginCancel">Cancel</button>
+    </div>
+    <p style="margin-top:1rem;font-size:.82rem;color:#8a7a6a">Default password: <strong style="color:var(--accent-2)">cafe2024</strong></p>
+  </div>
+
+  <!-- Panel -->
+  <div class="admin-panel" id="adminPanel">
+    <div class="ap-header">
+      <h3>&#9749; Café Admin Panel</h3>
+      <button class="ap-close" id="panelClose">&#10005;</button>
+    </div>
+    <div class="ap-body">
+      <div class="ap-sidebar">
+        <button class="ap-tab active" data-sec="info">&#127968; Café Info</button>
+        <button class="ap-tab" data-sec="hours">&#128336; Hours</button>
+        <button class="ap-tab" data-sec="menu">&#127869; Menu</button>
+        <button class="ap-tab" data-sec="reviews">&#11088; Reviews</button>
+        <button class="ap-tab" data-sec="orders">&#127869; Orders</button>
+        <button class="ap-tab" data-sec="bookings">&#128203; Bookings</button>
+        <button class="ap-tab" data-sec="pw">&#128274; Password</button>
+      </div>
+      <div class="ap-content">
+
+        <!-- INFO -->
+        <div class="ap-section active" id="sec-info">
+          <h4>Café Information</h4>
+          <div class="af"><label>Café Name</label><input id="f-name" type="text" /></div>
+          <div class="af"><label>Hero Tagline</label><input id="f-tagline" type="text" /></div>
+          <div class="af"><label>Hero Description</label><textarea id="f-desc"></textarea></div>
+          <div class="af"><label>Google Maps URL</label><input id="f-maps" type="url" /></div>
+          <div class="af"><label>Address / Location Text</label><input id="f-address" type="text" /></div>
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,.08);margin:1rem 0;" />
+          <h4 style="margin-bottom:1rem;font-size:1rem;">&#128176; UPI Payment</h4>
+          <div class="af"><label>UPI ID (e.g. yourcafe@upi)</label><input id="f-upi-id" type="text" placeholder="yourcafe@paytm" /></div>
+          <div class="af"><label>UPI QR Code Image URL (optional)</label><input id="f-upi-qr" type="url" placeholder="Paste image URL of your QR code..." /></div>
+          <p style="font-size:.78rem;color:#8a7a6a;margin-bottom:1rem;">Tip: Upload your QR image to <strong style="color:var(--accent-2)">imgbb.com</strong> free and paste the link here.</p>
+          <button class="ap-save" id="saveInfo">Save Changes</button>
+          <div class="ap-saved" id="sv-info">&#10003; Saved!</div>
+        </div>
+
+        <!-- HOURS -->
+        <div class="ap-section" id="sec-hours">
+          <h4>Opening Hours</h4>
+          <div class="hours-grid" id="hoursGrid"></div>
+          <button class="ap-save" id="saveHours">Save Hours</button>
+          <div class="ap-saved" id="sv-hours">&#10003; Saved!</div>
+        </div>
+
+        <!-- MENU -->
+        <div class="ap-section" id="sec-menu">
+          <h4>Menu Items</h4>
+          <div class="met-tabs">
+            <button class="met active" data-cat="coffee">Coffee</button>
+            <button class="met" data-cat="brunch">Brunch</button>
+            <button class="met" data-cat="desserts">Desserts</button>
+          </div>
+          <div class="mi-list" id="miList"></div>
+          <button class="add-btn" id="addItem">&#43; Add Item</button>
+          <button class="ap-save" id="saveMenu">Save Menu</button>
+          <div class="ap-saved" id="sv-menu">&#10003; Saved!</div>
+        </div>
+
+        <!-- REVIEWS -->
+        <div class="ap-section" id="sec-reviews">
+          <h4>Guest Reviews</h4>
+          <div id="rvList"></div>
+          <button class="add-btn" id="addReview">&#43; Add Review</button>
+          <button class="ap-save" id="saveReviews">Save Reviews</button>
+          <div class="ap-saved" id="sv-reviews">&#10003; Saved!</div>
+        </div>
+
+        <!-- ORDERS -->
+        <div class="ap-section" id="sec-orders">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.75rem;">
+            <h4 style="margin-bottom:0;">Table Orders</h4>
+            <div style="display:flex;align-items:center;gap:.6rem;">
+              <span id="orders-live-dot" style="width:8px;height:8px;border-radius:50%;background:#7fd6a3;display:inline-block;animation:pulse 2s infinite;"></span>
+              <span style="font-size:.78rem;color:#7fd6a3;font-weight:600;">Live</span>
+              <button id="refreshOrders" style="background:rgba(255,207,140,.1);border:1px solid rgba(255,207,140,.2);color:var(--accent-2);border-radius:10px;padding:.4rem .85rem;font:600 .8rem Inter,sans-serif;cursor:pointer;">&#8635; Refresh</button>
+            </div>
+          </div>
+          <div id="orderStats" style="display:flex;gap:.75rem;margin-bottom:1.2rem;flex-wrap:wrap;"></div>
+          <div id="ordersList"></div>
+          <div id="noOrders" style="text-align:center;padding:2.5rem 1rem;color:var(--muted);display:none;">
+            <div style="font-size:2.5rem;margin-bottom:.75rem">&#127869;</div>
+            <p>No orders yet. They will appear here when customers order from the menu.</p>
+          </div>
+          <div id="orders-last-refresh" style="text-align:center;font-size:.75rem;color:#6a5a4a;margin-top:.75rem;"></div>
+        </div>
+
+        <!-- BOOKINGS -->
+        <div class="ap-section" id="sec-bookings">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.75rem;">
+            <h4 style="margin-bottom:0;">Reservations</h4>
+            <div style="display:flex;align-items:center;gap:.6rem;">
+              <span style="width:8px;height:8px;border-radius:50%;background:#7fd6a3;display:inline-block;animation:pulse 2s infinite;"></span>
+              <span style="font-size:.78rem;color:#7fd6a3;font-weight:600;">Live</span>
+              <button id="refreshBookings" style="background:rgba(255,207,140,.1);border:1px solid rgba(255,207,140,.2);color:var(--accent-2);border-radius:10px;padding:.4rem .85rem;font:600 .8rem Inter,sans-serif;cursor:pointer;">&#8635; Refresh</button>
+            </div>
+          </div>
+          <div id="bookingStats" style="display:flex;gap:.75rem;margin-bottom:1.2rem;flex-wrap:wrap;"></div>
+          <div id="bookingsList"></div>
+          <div id="noBookings" style="text-align:center;padding:2.5rem 1rem;color:var(--muted);display:none;">
+            <div style="font-size:2.5rem;margin-bottom:.75rem">&#128203;</div>
+            <p>No reservations yet. They will appear here when customers submit the form.</p>
+          </div>
+          <div id="bookings-last-refresh" style="text-align:center;font-size:.75rem;color:#6a5a4a;margin-top:.75rem;"></div>
+        </div>
+
+        <!-- JSONBIN SETUP (admin only) -->
+        <div class="ap-section" id="sec-pw">
+          <h4>Change Password</h4>
+          <div class="af"><label>Current Password</label><input type="password" id="pw-cur" /></div>
+          <div class="af"><label>New Password</label><input type="password" id="pw-new" /></div>
+          <div class="af"><label>Confirm New Password</label><input type="password" id="pw-cf" /></div>
+          <button class="ap-save" id="savePw">Update Password</button>
+          <div class="ap-saved" id="sv-pw">&#10003; Password updated!</div>
+          <div class="al-err" id="pw-err"></div>
+
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,.08);margin:1.5rem 0;" />
+          <h4 style="margin-bottom:1rem;">&#9729; Cloud Sync (JSONBin)</h4>
+          <div id="cloud-status" style="margin-bottom:1rem;padding:.75rem 1rem;border-radius:12px;font-size:.85rem;font-weight:600;"></div>
+          <div class="af"><label>Bin ID</label><input type="text" id="admin-bin-id" placeholder="Paste your JSONBin Bin ID..." /></div>
+          <div class="af"><label>Master Key</label><input type="text" id="admin-api-key" placeholder="Paste your JSONBin Master Key..." /></div>
+          <button class="ap-save" id="saveCloudKeys" style="margin-top:.5rem;">&#9729; Connect Cloud Sync</button>
+          <div class="ap-saved" id="sv-cloud">&#10003; Connected! Reloading data...</div>
+          <p style="font-size:.8rem;color:#8a7a6a;margin-top:.75rem;">Don't have a JSONBin account? Go to <strong style="color:var(--accent-2)">jsonbin.io</strong> &#8594; sign up free &#8594; create a bin with <code style="background:rgba(255,255,255,.08);padding:.1rem .4rem;border-radius:4px;">{"setup":true}</code> &#8594; copy Bin ID and Master Key.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WEBSITE -->
+<header id="header">
+  <div class="nav-wrap">
+    <a href="#top" class="brand">
+      <div class="brand-mark">&#9749;</div>
+      <span id="navName">The Café</span>
+    </a>
+    <nav class="nav-desktop">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#space">Ambience</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#reserve">Reserve</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" id="navMaps" href="#" target="_blank" rel="noopener">Get Directions</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false">&#9776;</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#space">Ambience</a>
+    <a href="#visit">Visit</a>
+    <a href="#reserve">Reserve</a>
+    <a id="mobMaps" href="#" target="_blank" rel="noopener">Get Directions</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="bg-blur one"></div>
+    <div class="bg-blur two"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">Fresh brews • warm atmosphere • easy meetups</span>
+        <h1 id="heroTagline" style="margin-top:1rem;">Coffee, comfort, and a place to slow down.</h1>
+        <p class="lead" id="heroDesc">A stylish café experience built for morning coffee runs, casual brunches, quiet work sessions, and relaxed evenings with friends.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Explore Menu</a>
+          <a id="heroMaps" href="#" target="_blank" rel="noopener" class="btn btn-secondary">Open in Google Maps</a>
+        </div>
+        <div class="hero-points">
+          <div class="chip">&#10024; Handcrafted coffee</div>
+          <div class="chip">&#129360; Fresh café bites</div>
+          <div class="chip">&#128205; Easy to find</div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-card-main"></div>
+        <div class="hero-floating one">
+          <div class="tag">Signature Drinks</div>
+          <h4>Espresso to iced specials</h4>
+          <p>Balanced roasts, creamy textures, and barista-made favorites.</p>
+        </div>
+        <div class="hero-floating two">
+          <div class="tag">Cozy Seating</div>
+          <h4>Perfect for catch-ups</h4>
+          <p>Comfortable corners, natural light, and a laid-back vibe.</p>
+        </div>
+        <div class="hero-floating three">
+          <div class="mini-stat">
+            <div><div class="tag" style="margin-bottom:.5rem;">Guest Favorite</div><h4>Fresh daily selection</h4></div>
+            <strong>4.9&#9733;</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">Why people love this place</span><h2 style="margin-top:1rem;">Modern café charm with an inviting everyday feel.</h2></div>
+        <p>Designed to highlight the café's atmosphere, food, and location.</p>
+      </div>
+      <div class="grid features">
+        <div class="card feature-card reveal"><div class="icon">&#9749;</div><h3>Crafted Coffee</h3><p style="margin-top:.7rem;">From bold espresso to smooth lattes and refreshing iced drinks, every cup feels intentional.</p></div>
+        <div class="card feature-card reveal"><div class="icon">&#129370;</div><h3>Fresh Café Food</h3><p style="margin-top:.7rem;">Light brunch plates, baked treats, and quick bites that pair naturally with a coffeehouse visit.</p></div>
+        <div class="card feature-card reveal"><div class="icon">&#127807;</div><h3>Warm Ambience</h3><p style="margin-top:.7rem;">A welcoming setting for solo work, casual meetings, date coffee, or weekend hangouts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <div class="container menu-wrap">
+      <div class="menu-side reveal">
+        <div class="menu-side-content">
+          <span class="eyebrow">Cafe highlights</span>
+          <h2 style="margin-top:.7rem;">A menu that feels premium and comforting.</h2>
+          <p style="margin-top:1rem;">Showcase signature drinks, popular brunch items, and dessert picks.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Signature menu</span>
+        <h2 style="margin-top:1rem;">Browse favorite picks</h2>
+        <p style="margin-top:1rem;">A clean menu layout with category switching.</p>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="coffee" role="tab" aria-selected="true">Coffee</button>
+          <button class="tab" data-tab="brunch" role="tab" aria-selected="false">Brunch</button>
+          <button class="tab" data-tab="desserts" role="tab" aria-selected="false">Desserts</button>
+        </div>
+        <div class="menu-panel active" id="coffee"></div>
+        <div class="menu-panel" id="brunch"></div>
+        <div class="menu-panel" id="desserts"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="space">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">Ambience &amp; moments</span><h2 style="margin-top:1rem;">A visual experience guests want to revisit.</h2></div>
+        <p>Image-led storytelling to highlight the café's aesthetic and vibe.</p>
+      </div>
+      <div class="grid gallery">
+        <div class="gallery-card large reveal"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80" alt="Cafe interior" /><div class="overlay"><h3>Comfortable, modern interior</h3><p>Clean design, warm tones, and welcoming seating.</p></div></div>
+        <div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="Coffee preparation" /><div class="overlay"><h3>Barista-made coffee</h3></div></div>
+        <div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Cafe seating" /><div class="overlay"><h3>Relaxed social corners</h3></div></div>
+        <div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1481833761820-0509d3217039?auto=format&fit=crop&w=900&q=80" alt="Dessert and coffee" /><div class="overlay"><h3>Pairings that feel indulgent</h3></div></div>
+        <div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="Coffee cup" /><div class="overlay"><h3>Perfect for daily coffee runs</h3></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">Guest impressions</span><h2 style="margin-top:1rem;">Built to feel trustworthy and loved.</h2></div>
+        <p>Social proof helps new guests feel confident about visiting.</p>
+      </div>
+      <div class="grid reviews" id="reviewsContainer"></div>
+    </div>
+  </section>
+
+  <section class="section" id="visit">
+    <div class="container visit">
+      <div class="visit-card map-card reveal">
+        <span class="eyebrow">Plan your visit</span>
+        <h2 style="margin-top:1rem;">Find the café instantly.</h2>
+        <p style="margin-top:1rem;">Use Google Maps for live directions and traffic updates.</p>
+        <div class="map-grid">
+          <div class="tiny"><h3 style="margin-bottom:.45rem;">Location</h3><p id="visitAddress">Tap below to open the exact café location in Google Maps.</p></div>
+          <div class="tiny"><h3 style="margin-bottom:.45rem;">Hours</h3><div id="hoursDisplay"></div></div>
+        </div>
+        <div style="margin-top:1.2rem;display:flex;gap:.8rem;flex-wrap:wrap;">
+          <a id="visitMaps" href="#" target="_blank" rel="noopener" class="btn btn-primary">Get Directions</a>
+          <a href="#reserve" class="btn btn-secondary">Reserve a Table</a>
+        </div>
+      </div>
+      <div class="visit-card reveal">
+        <span class="eyebrow">What to expect</span>
+        <h2 style="margin-top:1rem;">Designed for quick stops and longer stays.</h2>
+        <ul class="list">
+          <li><span class="dot"></span><span>Ideal for coffee dates, casual work sessions, solo breaks, and friend meetups.</span></li>
+          <li><span class="dot"></span><span>Mobile-first website design makes directions, menu browsing, and contact actions easy.</span></li>
+          <li><span class="dot"></span><span>Polished layout and visuals help the café look premium and memorable online.</span></li>
+          <li><span class="dot"></span><span>Strong calls to action encourage menu discovery and real-world visits.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reserve">
+    <div class="container">
+      <div class="card cta reveal" style="padding:1.5rem;">
+        <div class="section-head" style="margin-bottom:0;">
+          <div><span class="eyebrow">Reservations &amp; enquiries</span><h2 style="margin-top:1rem;">Reserve a table or send a quick request.</h2></div>
+          <p>Perfect for small gatherings, planned visits, or reaching out before you arrive.</p>
+        </div>
+        <form id="bookingForm">
+          <div class="field"><label>Full name</label><input name="name" type="text" placeholder="Your name" required></div>
+          <div class="field"><label>Phone</label><input name="phone" type="tel" placeholder="Your phone number" required></div>
+          <div class="field"><label>Date</label><input id="dateInput" name="date" type="date" required></div>
+          <div class="field"><label>Guests</label>
+            <select name="guests" required>
+              <option value="">Select</option>
+              <option>1 person</option><option>2 people</option><option>3 people</option><option>4 people</option><option>5+ people</option>
+            </select>
+          </div>
+          <div class="field full"><label>Notes</label><textarea name="message" placeholder="Special requests, preferred time, or anything we should know"></textarea></div>
+          <div class="field full" style="align-items:flex-start;">
+            <button class="btn btn-primary" type="submit">Send Request</button>
+            <p class="form-note">For fastest navigation, use the Maps button above to reach the café directly.</p>
+          </div>
+        </form>
+        <div class="success" id="successMsg">Thanks! Your request has been sent successfully.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART BAR -->
+  <div class="cart-bar" id="cartBar">
+    <div class="cart-bar-info">
+      <div class="cart-count" id="cartCount">0</div>
+      <div class="cart-bar-text">
+        <strong id="cartBarItems">0 items</strong>
+        <span id="cartBarTotal">Total: $0.00</span>
+      </div>
+    </div>
+    <button class="cart-bar-btn" id="cartBarBtn">View Cart &amp; Order &#8594;</button>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-head">
+        <h3>&#128722; Your Order</h3>
+        <button class="cart-close" id="cartClose">&#10005;</button>
+      </div>
+
+      <!-- cart items view -->
+      <div id="cartView">
+        <div class="cart-items-list" id="cartItemsList"></div>
+        <div class="cart-total-row">
+          <strong>Total</strong>
+          <span id="cartTotalAmt">$0.00</span>
+        </div>
+        <button class="order-submit-btn" id="proceedToForm">Proceed to Order &#8594;</button>
+      </div>
+
+      <!-- order form -->
+      <div class="order-form-section" id="orderFormSection">
+        <h4>&#127860; Almost done! Enter your details</h4>
+        <div class="of"><label>Table Number</label><input type="text" id="oTableNum" placeholder="e.g. Table 5" required /></div>
+        <div class="of"><label>Your Name</label><input type="text" id="oName" placeholder="Your name" required /></div>
+        <div class="of"><label>Special Instructions (optional)</label><input type="text" id="oNotes" placeholder="Allergies, preferences..." /></div>
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:.85rem;margin-bottom:.85rem;">
+          <div style="font-size:.78rem;color:#b0a090;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem;">Order Summary</div>
+          <div id="formOrderSummary"></div>
+          <div style="display:flex;justify-content:space-between;padding-top:.5rem;border-top:1px solid rgba(255,255,255,.07);margin-top:.5rem;">
+            <span style="font-size:.85rem;color:#eadfd5;font-weight:600;">Total</span>
+            <span id="formOrderTotal" style="color:var(--accent-2);font-weight:800;"></span>
+          </div>
+        </div>
+        <button class="order-submit-btn" id="submitOrder">&#10003; Place Order</button>
+        <button style="width:100%;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:14px;padding:.75rem;font:600 .9rem Inter,sans-serif;cursor:pointer;margin-top:.5rem;" id="backToCart">&#8592; Back to Cart</button>
+      </div>
+
+      <!-- success -->
+      <div class="order-success" id="orderSuccess">
+        <div class="ok-icon">&#127859;</div>
+        <h3>Order Placed!</h3>
+        <p id="orderSuccessMsg">Your order has been sent to the kitchen. We will bring it to your table shortly!</p>
+        <div id="upiPaySection" style="display:none;margin-top:1.25rem;background:rgba(255,207,140,.07);border:1px solid rgba(255,207,140,.2);border-radius:16px;padding:1.2rem;">
+          <p style="font-weight:700;color:#ffcf8c;margin-bottom:.75rem;font-size:.95rem;">&#128176; Pay via UPI</p>
+          <div id="upiQrBox" style="display:none;margin-bottom:.85rem;">
+            <img id="upiQrImg" src="" alt="UPI QR Code" style="width:160px;height:160px;object-fit:contain;border-radius:12px;background:white;padding:8px;margin:0 auto;display:block;" />
+          </div>
+          <div id="upiIdBox" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:.65rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;">
+            <span id="upiIdText" style="color:#ffcf8c;font-weight:700;font-size:.95rem;"></span>
+            <button id="copyUpiBtn" style="background:rgba(255,207,140,.15);border:1px solid rgba(255,207,140,.25);color:var(--accent-2);border-radius:8px;padding:.35rem .75rem;font:600 .78rem Inter,sans-serif;cursor:pointer;">Copy</button>
+          </div>
+          <p style="font-size:.78rem;color:#8a7a6a;margin-top:.65rem;">Scan the QR or copy UPI ID to pay from any UPI app.</p>
+        </div>
+        <button onclick="document.getElementById('cartOverlay').classList.remove('open');" style="margin-top:1rem;background:linear-gradient(135deg,#e9a35b,#ffcf8c);color:#2a180b;border:none;border-radius:999px;padding:.85rem 1.5rem;font:700 .95rem Inter,sans-serif;cursor:pointer;width:100%;">Done &#10003;</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="brand"><div class="brand-mark">&#9749;</div><span id="footerName">The Café</span></div>
+    <div class="footer-links">
+      <a href="#about">About</a><a href="#menu">Menu</a><a href="#space">Ambience</a>
+      <a href="#visit">Visit</a><a id="footerMaps" href="#" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────
+var DEFAULTS = {
+  password: 'cafe2024',
+  info: {
+    name: 'The Café',
+    tagline: 'Coffee, comfort, and a place to slow down.',
+    desc: 'A stylish café experience built for morning coffee runs, casual brunches, quiet work sessions, and relaxed evenings with friends.',
+    maps: 'https://maps.app.goo.gl/dge8EUkXLQD4vPX4A',
+    address: 'Tap below to open the exact café location in Google Maps.',
+    upiId: '',
+    upiQr: ''
+  },
+  hours: [
+    {day:'Monday',open:'07:00',close:'21:00'},
+    {day:'Tuesday',open:'07:00',close:'21:00'},
+    {day:'Wednesday',open:'07:00',close:'21:00'},
+    {day:'Thursday',open:'07:00',close:'22:00'},
+    {day:'Friday',open:'07:00',close:'22:00'},
+    {day:'Saturday',open:'08:00',close:'23:00'},
+    {day:'Sunday',open:'08:00',close:'20:00'}
+  ],
+  menu: {
+    coffee:[
+      {name:'Classic Cappuccino',desc:'Velvety milk foam with a rich espresso base.',price:'$4.80',badge:'Best Seller'},
+      {name:'Spanish Latte',desc:'Sweet, creamy, and smooth with a bold finish.',price:'$5.40',badge:''},
+      {name:'Iced Americano',desc:'Clean, refreshing, and perfect for all-day sipping.',price:'$4.20',badge:''},
+      {name:'Mocha Latte',desc:'Espresso layered with chocolate and steamed milk.',price:'$5.90',badge:''}
+    ],
+    brunch:[
+      {name:'Avocado Toast',desc:'Fresh toppings on toasted artisan bread.',price:'$8.90',badge:'Guest Favorite'},
+      {name:'Egg & Cheese Croissant',desc:'Flaky, buttery, and ideal for a quick breakfast stop.',price:'$7.50',badge:''},
+      {name:'Chicken Sandwich',desc:'Balanced flavors with crisp texture and café-style comfort.',price:'$10.80',badge:''},
+      {name:'House Salad Bowl',desc:'Light, fresh, and perfect with a side coffee.',price:'$9.60',badge:''}
+    ],
+    desserts:[
+      {name:'San Sebastián Cheesecake',desc:'Creamy center with a beautifully caramelized top.',price:'$6.50',badge:'Highly Rated'},
+      {name:'Chocolate Brownie',desc:'Dense, rich, and made for coffee pairings.',price:'$4.90',badge:''},
+      {name:'Croissant Selection',desc:'Freshly baked classics with a flaky golden finish.',price:'$3.80',badge:''},
+      {name:'Tiramisu Cup',desc:'Light mascarpone layers with espresso notes.',price:'$5.70',badge:''}
+    ]
+  },
+  bookings:[],
+  orders:[],
+  reviews:[
+    {text:'Great coffee, pleasant atmosphere, and exactly the kind of café you want for a slow morning.',author:'Sarah',role:'Regular customer'},
+    {text:'A clean modern look, friendly vibe, and plenty of reasons to stay longer than planned.',author:'Rahul',role:'Weekend visitor'},
+    {text:'Coffee and desserts were a great combo. Perfect stop for meeting friends or taking a break.',author:'Lina',role:'First-time guest'}
+  ]
+};
+
+// ── CLOUD SYNC via JSONBin.io ─────────────────────────────────
+// SETUP: Create a free account at jsonbin.io, create a bin with {} as content,
+// then paste your BIN ID and API KEY below.
+var JSONBIN_ID  = 'YOUR_BIN_ID_HERE';   // e.g. 65f3a2b1e41b4d34f85a1234
+var JSONBIN_KEY = 'YOUR_API_KEY_HERE';  // e.g. $2a$10$abc123...
+var JSONBIN_URL = 'https://api.jsonbin.io/v3/b/' + JSONBIN_ID;
+
+var D = JSON.parse(JSON.stringify(DEFAULTS)); // start with defaults
+var cloudReady = false;
+
+function loadD(){
+  // Load saved JSONBin keys if any
+  try{
+    var savedId = localStorage.getItem('jsonbin_id');
+    var savedKey = localStorage.getItem('jsonbin_key');
+    if(savedId && savedKey){
+      JSONBIN_ID = savedId; JSONBIN_KEY = savedKey;
+      JSONBIN_URL = 'https://api.jsonbin.io/v3/b/' + JSONBIN_ID;
+    }
+  }catch(e){}
+
+  // If not configured, just use local data silently - customers see site normally
+  if(JSONBIN_ID === 'YOUR_BIN_ID_HERE'){
+    try{var s=localStorage.getItem('cafeData');if(s)D=JSON.parse(s);}catch(e){}
+    renderSite();
+    return;
+  }
+
+  // Configured - load from cloud
+  document.getElementById('site-loader').style.display='flex';
+  fetch(JSONBIN_URL + '/latest', {
+    headers: {'X-Master-Key': JSONBIN_KEY, 'X-Bin-Meta': 'false'}
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(data){
+    if(data && data.password){
+      D = data;
+    } else {
+      D = JSON.parse(JSON.stringify(DEFAULTS));
+      saveD();
+    }
+    cloudReady = true;
+    document.getElementById('site-loader').style.display='none';
+    renderSite();
+  })
+  .catch(function(){
+    try{var s=localStorage.getItem('cafeData');if(s)D=JSON.parse(s);}catch(e){}
+    cloudReady = true;
+    document.getElementById('site-loader').style.display='none';
+    renderSite();
+  });
+}
+
+function saveD(){
+  // Always save locally first (instant)
+  try{localStorage.setItem('cafeData',JSON.stringify(D));}catch(e){}
+  // Push to cloud if connected
+  if(JSONBIN_ID === 'YOUR_BIN_ID_HERE') return;
+  fetch(JSONBIN_URL, {
+    method: 'PUT',
+    headers: {'Content-Type':'application/json','X-Master-Key':JSONBIN_KEY},
+    body: JSON.stringify(D)
+  })
+  .then(function(r){
+    if(!r.ok) console.warn('Cloud save failed:', r.status);
+  })
+  .catch(function(e){ console.warn('Cloud save error:', e); });
+}
+var activeCat = 'coffee';
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+// ── CLOUD FETCH (pull only, for live refresh) ─────────────────
+function fetchFromCloud(callback){
+  if(JSONBIN_ID === 'YOUR_BIN_ID_HERE'){
+    if(callback) callback();
+    return;
+  }
+  fetch(JSONBIN_URL + '/latest', {
+    headers: {'X-Master-Key': JSONBIN_KEY, 'X-Bin-Meta': 'false'}
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(data){
+    if(data && data.password){
+      D = data;
+      try{localStorage.setItem('cafeData', JSON.stringify(D));}catch(e){}
+    }
+    if(callback) callback();
+  })
+  .catch(function(){
+    if(callback) callback();
+  });
+}
+
+// ── RENDER SITE ──────────────────────────────────────────────
+function renderSite(){
+  var ci = D.info;
+  setText('navName', ci.name);
+  setText('footerName', ci.name);
+  document.getElementById('page-title').textContent = ci.name + ' | Coffee, Brunch & Good Vibes';
+  setText('heroTagline', ci.tagline);
+  setText('heroDesc', ci.desc);
+  setHref('navMaps', ci.maps);
+  setHref('heroMaps', ci.maps);
+  setHref('visitMaps', ci.maps);
+  setHref('footerMaps', ci.maps);
+  setHref('mobMaps', ci.maps);
+  setText('visitAddress', ci.address);
+  renderHoursDisplay();
+  renderMenuPanels();
+  renderReviews();
+}
+
+function setText(id, val){var el=document.getElementById(id);if(el)el.textContent=val;}
+function setHref(id, val){var el=document.getElementById(id);if(el)el.href=val||'#';}
+
+function renderHoursDisplay(){
+  var box=document.getElementById('hoursDisplay');
+  if(!box)return;
+  box.innerHTML=D.hours.map(function(h){
+    return '<div style="display:flex;justify-content:space-between;gap:.5rem;font-size:.83rem;margin-bottom:.28rem"><span style="color:#eadfd5;font-weight:600">'+esc(h.day.slice(0,3))+'</span><span style="color:var(--muted)">'+esc(h.open)+' – '+esc(h.close)+'</span></div>';
+  }).join('');
+}
+
+function renderMenuPanels(){
+  ['coffee','brunch','desserts'].forEach(function(cat){
+    var panel=document.getElementById(cat);
+    if(!panel)return;
+    var items=D.menu[cat]||[];
+    panel.innerHTML=items.map(function(item){
+      var itemId = cat+'-'+item.name.replace(/\s+/g,'-').toLowerCase();
+      return '<div class="menu-item" data-item-id="'+esc(itemId)+'" data-name="'+esc(item.name)+'" data-price="'+esc(item.price)+'">'
+        +'<div class="add-indicator">0</div>'
+        +'<div class="menu-top"><div><h3>'+esc(item.name)+'</h3><p>'+esc(item.desc)+'</p></div><div class="price">'+esc(item.price)+'</div></div>'
+        +(item.badge?'<span class="badge">'+esc(item.badge)+'</span>':'')
+        +'<div class="item-qty-row">'
+          +'<span style="font-size:.8rem;color:var(--muted);">Tap to add</span>'
+          +'<div class="qty-ctrl">'
+            +'<button class="qty-btn minus-btn">&#8722;</button>'
+            +'<span class="qty-num">1</span>'
+            +'<button class="qty-btn plus-btn">&#43;</button>'
+          +'</div>'
+        +'</div>'
+        +'</div>';
+    }).join('');
+    // bind click events
+    panel.querySelectorAll('.menu-item').forEach(function(el){
+      var id = el.dataset.itemId;
+      var name = el.dataset.name;
+      var price = el.dataset.price;
+      el.addEventListener('click', function(e){
+        if(e.target.classList.contains('minus-btn')||e.target.classList.contains('plus-btn')) return;
+        if(getItemQty(id)===0) addToCart(id, name, price);
+      });
+      var plusBtn = el.querySelector('.plus-btn');
+      var minusBtn = el.querySelector('.minus-btn');
+      if(plusBtn) plusBtn.addEventListener('click',function(e){e.stopPropagation();addToCart(id,name,price);});
+      if(minusBtn) minusBtn.addEventListener('click',function(e){e.stopPropagation();removeFromCart(id);});
+    });
+  });
+}
+
+function renderReviews(){
+  var c=document.getElementById('reviewsContainer');
+  if(!c)return;
+  c.innerHTML=D.reviews.map(function(r){
+    return '<div class="card review-card reveal show"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"'+esc(r.text)+'"</p><div class="review-meta"><div class="avatar">'+esc((r.author||'?').charAt(0).toUpperCase())+'</div><div><strong>'+esc(r.author)+'</strong><p style="font-size:.9rem">'+esc(r.role)+'</p></div></div></div>';
+  }).join('');
+}
+
+// ── ADMIN ────────────────────────────────────────────────────
+var overlay=document.getElementById('adminOverlay');
+var loginBox=document.getElementById('adminLogin');
+var panel=document.getElementById('adminPanel');
+
+// Secret shortcut: hold A + D + M keys at the same time to open admin
+var keysHeld={};
+function openAdmin(){
+  overlay.classList.add('open');
+  loginBox.style.display='';
+  panel.classList.remove('visible');
+  document.getElementById('adminPw').value='';
+  document.getElementById('loginErr').style.display='none';
+}
+document.addEventListener('keydown',function(e){
+  keysHeld[e.key.toLowerCase()]=true;
+  if(keysHeld['a']&&keysHeld['d']&&keysHeld['m']){keysHeld={};openAdmin();}
+});
+document.addEventListener('keyup',function(e){delete keysHeld[e.key.toLowerCase()];});
+// Mobile: tap the invisible top-left corner 5 times quickly
+var tapCount=0,tapTimer=null;
+document.getElementById('secretZone').addEventListener('click',function(){
+  tapCount++;
+  clearTimeout(tapTimer);
+  tapTimer=setTimeout(function(){tapCount=0;},1500);
+  if(tapCount>=5){tapCount=0;openAdmin();}
+});
+document.getElementById('loginCancel').addEventListener('click',closeAdmin);
+document.getElementById('panelClose').addEventListener('click',closeAdmin);
+overlay.addEventListener('click',function(e){if(e.target===overlay)closeAdmin();});
+
+function closeAdmin(){overlay.classList.remove('open');}
+
+document.getElementById('loginBtn').addEventListener('click',doLogin);
+document.getElementById('adminPw').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+
+function doLogin(){
+  if(document.getElementById('adminPw').value===D.password){
+    loginBox.style.display='none';
+    panel.classList.add('visible');
+    loadAdminFields();
+  }else{
+    document.getElementById('loginErr').style.display='block';
+    document.getElementById('adminPw').value='';
+  }
+}
+
+// sidebar tabs
+var autoRefreshTimer = null;
+
+document.querySelectorAll('.ap-tab').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.ap-tab').forEach(function(b){b.classList.remove('active');});
+    document.querySelectorAll('.ap-section').forEach(function(s){s.classList.remove('active');});
+    btn.classList.add('active');
+    document.getElementById('sec-'+btn.dataset.sec).classList.add('active');
+
+    // When Orders or Bookings tab opened, fetch fresh data from cloud immediately
+    if(btn.dataset.sec === 'orders' || btn.dataset.sec === 'bookings'){
+      clearInterval(autoRefreshTimer);
+      doLiveRefresh();
+      // Then auto-refresh every 15 seconds
+      autoRefreshTimer = setInterval(doLiveRefresh, 15000);
+    } else {
+      clearInterval(autoRefreshTimer);
+    }
+  });
+});
+
+function doLiveRefresh(){
+  fetchFromCloud(function(){
+    renderOrdersAdmin();
+    renderBookingsAdmin();
+    var el = document.getElementById('orders-last-refresh');
+    if(el) el.textContent = 'Last refreshed: ' + new Date().toLocaleTimeString();
+  });
+}
+
+// Manual refresh button
+document.addEventListener('click', function(e){
+  if(e.target && e.target.id === 'refreshBookings'){
+    e.target.textContent = '⏳ Refreshing...';
+    e.target.disabled = true;
+    fetchFromCloud(function(){
+      renderOrdersAdmin();
+      renderBookingsAdmin();
+      var el = document.getElementById('bookings-last-refresh');
+      if(el) el.textContent = 'Last refreshed: ' + new Date().toLocaleTimeString();
+      var btn = document.getElementById('refreshBookings');
+      if(btn){ btn.textContent = '✓ Done!'; btn.disabled = false; }
+      setTimeout(function(){
+        var btn2 = document.getElementById('refreshBookings');
+        if(btn2) btn2.textContent = '⟳ Refresh';
+      }, 2000);
+    });
+  }
+  if(e.target && e.target.id === 'refreshOrders'){
+    e.target.textContent = '⏳ Refreshing...';
+    e.target.disabled = true;
+    fetchFromCloud(function(){
+      renderOrdersAdmin();
+      renderBookingsAdmin();
+      var el = document.getElementById('orders-last-refresh');
+      if(el) el.textContent = 'Last refreshed: ' + new Date().toLocaleTimeString();
+      var btn = document.getElementById('refreshOrders');
+      if(btn){ btn.textContent = '✓ Done!'; btn.disabled = false; }
+      setTimeout(function(){
+        var btn2 = document.getElementById('refreshOrders');
+        if(btn2) btn2.textContent = '⟳ Refresh';
+      }, 2000);
+    });
+  }
+});
+
+// Stop auto-refresh when admin panel closes
+document.getElementById('panelClose').addEventListener('click', function(){
+  clearInterval(autoRefreshTimer);
+});
+
+function loadAdminFields(){
+  var ci=D.info;
+  document.getElementById('f-name').value=ci.name||'';
+  document.getElementById('f-tagline').value=ci.tagline||'';
+  document.getElementById('f-desc').value=ci.desc||'';
+  document.getElementById('f-maps').value=ci.maps||'';
+  document.getElementById('f-address').value=ci.address||'';
+  document.getElementById('f-upi-id').value=ci.upiId||'';
+  document.getElementById('f-upi-qr').value=ci.upiQr||'';
+  renderHoursAdmin();
+  renderMenuAdmin();
+  renderReviewsAdmin();
+  renderBookingsAdmin();
+  renderOrdersAdmin();
+  updateCloudStatus();
+}
+
+// INFO
+document.getElementById('saveInfo').addEventListener('click',function(){
+  D.info={
+    name:document.getElementById('f-name').value.trim(),
+    tagline:document.getElementById('f-tagline').value.trim(),
+    desc:document.getElementById('f-desc').value.trim(),
+    maps:document.getElementById('f-maps').value.trim(),
+    address:document.getElementById('f-address').value.trim(),
+    upiId:document.getElementById('f-upi-id').value.trim(),
+    upiQr:document.getElementById('f-upi-qr').value.trim()
+  };
+  saveD(); renderSite(); flash('sv-info');
+});
+
+// HOURS
+function renderHoursAdmin(){
+  var g=document.getElementById('hoursGrid');
+  g.innerHTML=D.hours.map(function(h,i){
+    return '<div class="hr-row"><span>'+esc(h.day)+'</span>'
+      +'<div class="af" style="margin:0"><label style="font-size:.72rem">Open</label><input type="time" value="'+esc(h.open)+'" data-i="'+i+'" data-f="open" class="hr-input" /></div>'
+      +'<div class="af" style="margin:0"><label style="font-size:.72rem">Close</label><input type="time" value="'+esc(h.close)+'" data-i="'+i+'" data-f="close" class="hr-input" /></div>'
+      +'</div>';
+  }).join('');
+  document.querySelectorAll('.hr-input').forEach(function(inp){
+    inp.addEventListener('change',function(){D.hours[parseInt(inp.dataset.i)][inp.dataset.f]=inp.value;});
+  });
+}
+
+document.getElementById('saveHours').addEventListener('click',function(){
+  saveD(); renderHoursDisplay(); flash('sv-hours');
+});
+
+// MENU
+document.querySelectorAll('.met').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.met').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    activeCat=btn.dataset.cat;
+    renderMenuAdmin();
+  });
+});
+
+function renderMenuAdmin(){
+  var list=document.getElementById('miList');
+  var items=D.menu[activeCat]||[];
+  list.innerHTML=items.map(function(item,i){
+    return '<div class="mi-card">'
+      +'<div class="mi-head"><span>Item '+(i+1)+'</span><button class="del-btn" data-i="'+i+'" data-action="delitem">&#10005;</button></div>'
+      +'<div class="af-row">'
+        +'<div class="af"><label>Name</label><input type="text" value="'+esc(item.name)+'" data-i="'+i+'" data-f="name" data-action="menufield" /></div>'
+        +'<div class="af"><label>Price</label><input type="text" value="'+esc(item.price)+'" data-i="'+i+'" data-f="price" data-action="menufield" /></div>'
+      +'</div>'
+      +'<div class="af"><label>Description</label><input type="text" value="'+esc(item.desc)+'" data-i="'+i+'" data-f="desc" data-action="menufield" /></div>'
+      +'<div class="af"><label>Badge (optional)</label><input type="text" value="'+esc(item.badge||'')+'" data-i="'+i+'" data-f="badge" data-action="menufield" /></div>'
+      +'</div>';
+  }).join('');
+
+  list.querySelectorAll('[data-action="menufield"]').forEach(function(inp){
+    inp.addEventListener('input',function(){D.menu[activeCat][parseInt(inp.dataset.i)][inp.dataset.f]=inp.value;});
+  });
+  list.querySelectorAll('[data-action="delitem"]').forEach(function(btn){
+    btn.addEventListener('click',function(){D.menu[activeCat].splice(parseInt(btn.dataset.i),1);renderMenuAdmin();});
+  });
+}
+
+document.getElementById('addItem').addEventListener('click',function(){
+  D.menu[activeCat].push({name:'New Item',desc:'Description here.',price:'$0.00',badge:''});
+  renderMenuAdmin();
+});
+
+document.getElementById('saveMenu').addEventListener('click',function(){
+  saveD(); renderMenuPanels(); flash('sv-menu');
+});
+
+// REVIEWS
+function renderReviewsAdmin(){
+  var list=document.getElementById('rvList');
+  list.innerHTML=D.reviews.map(function(r,i){
+    return '<div class="ri-card">'
+      +'<div class="ri-head"><span style="font-weight:700;color:#eadfd5;font-size:.9rem">Review '+(i+1)+'</span><button class="del-btn" data-i="'+i+'" data-action="delrev">&#10005;</button></div>'
+      +'<div class="af"><label>Review Text</label><textarea data-i="'+i+'" data-action="rvfield" data-f="text">'+esc(r.text)+'</textarea></div>'
+      +'<div class="af-row">'
+        +'<div class="af"><label>Author Name</label><input type="text" value="'+esc(r.author)+'" data-i="'+i+'" data-f="author" data-action="rvfield" /></div>'
+        +'<div class="af"><label>Role</label><input type="text" value="'+esc(r.role)+'" data-i="'+i+'" data-f="role" data-action="rvfield" /></div>'
+      +'</div>'
+      +'</div>';
+  }).join('');
+
+  list.querySelectorAll('[data-action="rvfield"]').forEach(function(el){
+    el.addEventListener('input',function(){D.reviews[parseInt(el.dataset.i)][el.dataset.f]=el.value;});
+  });
+  list.querySelectorAll('[data-action="delrev"]').forEach(function(btn){
+    btn.addEventListener('click',function(){D.reviews.splice(parseInt(btn.dataset.i),1);renderReviewsAdmin();});
+  });
+}
+
+document.getElementById('addReview').addEventListener('click',function(){
+  D.reviews.push({text:'Add your review here.',author:'Guest',role:'Visitor'});
+  renderReviewsAdmin();
+  renderBookingsAdmin();
+  renderOrdersAdmin();
+  updateCloudStatus();
+});
+
+document.getElementById('saveReviews').addEventListener('click',function(){
+  saveD(); renderReviews(); flash('sv-reviews');
+});
+
+// PASSWORD
+// Cloud sync setup from admin panel
+document.getElementById('saveCloudKeys').addEventListener('click',function(){
+  var binId = document.getElementById('admin-bin-id').value.trim();
+  var apiKey = document.getElementById('admin-api-key').value.trim();
+  if(!binId||!apiKey){alert('Please paste both Bin ID and Master Key.');return;}
+  try{localStorage.setItem('jsonbin_id',binId);localStorage.setItem('jsonbin_key',apiKey);}catch(e){}
+  JSONBIN_ID=binId; JSONBIN_KEY=apiKey;
+  JSONBIN_URL='https://api.jsonbin.io/v3/b/'+JSONBIN_ID;
+  flash('sv-cloud');
+  setTimeout(function(){loadD();},1500);
+});
+
+function updateCloudStatus(){
+  var el=document.getElementById('cloud-status');
+  if(!el)return;
+  try{
+    var savedId=localStorage.getItem('jsonbin_id');
+    var savedKey=localStorage.getItem('jsonbin_key');
+    if(savedId&&savedKey&&JSONBIN_ID!=='YOUR_BIN_ID_HERE'){
+      el.style.background='rgba(127,214,163,.1)';
+      el.style.border='1px solid rgba(127,214,163,.25)';
+      el.style.color='#7fd6a3';
+      el.textContent='✓ Cloud sync connected';
+      document.getElementById('admin-bin-id').value=savedId;
+      document.getElementById('admin-api-key').value=savedKey;
+    }else{
+      el.style.background='rgba(255,207,140,.08)';
+      el.style.border='1px solid rgba(255,207,140,.2)';
+      el.style.color='#ffcf8c';
+      el.textContent='⚠ Not connected — data only saves on this device';
+    }
+  }catch(e){}
+}
+
+document.getElementById('savePw').addEventListener('click',function(){
+  var cur=document.getElementById('pw-cur').value;
+  var nw=document.getElementById('pw-new').value;
+  var cf=document.getElementById('pw-cf').value;
+  var err=document.getElementById('pw-err');
+  err.style.display='none';
+  if(cur!==D.password){err.textContent='Current password is incorrect.';err.style.display='block';return;}
+  if(nw.length<4){err.textContent='New password must be at least 4 characters.';err.style.display='block';return;}
+  if(nw!==cf){err.textContent='Passwords do not match.';err.style.display='block';return;}
+  D.password=nw; saveD();
+  ['pw-cur','pw-new','pw-cf'].forEach(function(id){document.getElementById(id).value='';});
+  flash('sv-pw');
+});
+
+function flash(id){
+  var el=document.getElementById(id);
+  el.style.display='block';
+  setTimeout(function(){el.style.display='none';},2500);
+}
+
+// ── SITE JS ───────────────────────────────────────────────────
+var hdr=document.getElementById('header');
+window.addEventListener('scroll',function(){hdr.classList.toggle('scrolled',scrollY>16);});
+
+var mt=document.getElementById('menuToggle');
+var mm=document.getElementById('mobileMenu');
+mt.addEventListener('click',function(){
+  var open=mm.classList.toggle('open');
+  mt.setAttribute('aria-expanded',open?'true':'false');
+  mt.innerHTML=open?'&#10005;':'&#9776;';
+});
+mm.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click',function(){mm.classList.remove('open');mt.setAttribute('aria-expanded','false');mt.innerHTML='&#9776;';});
+});
+
+document.querySelectorAll('.tabs .tab').forEach(function(tab){
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.tabs .tab').forEach(function(t){t.classList.remove('active');t.setAttribute('aria-selected','false');});
+    document.querySelectorAll('.menu-panel').forEach(function(p){p.classList.remove('active');});
+    tab.classList.add('active');tab.setAttribute('aria-selected','true');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}});
+},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var fm=e.target;
+  var booking={
+    id: Date.now(),
+    name: fm.name.value.trim(),
+    phone: fm.phone.value.trim(),
+    date: fm.date.value,
+    guests: fm.guests.value,
+    notes: fm.message.value.trim(),
+    submittedAt: new Date().toLocaleString(),
+    seen: false
+  };
+  if(!D.bookings) D.bookings=[];
+  D.bookings.unshift(booking);
+  saveD();
+  var sm=document.getElementById('successMsg');
+  sm.classList.add('show');
+  fm.reset();
+  setTimeout(function(){sm.classList.remove('show');},4000);
+});
+document.getElementById('dateInput').min=new Date().toISOString().split('T')[0];
+
+// ── CART SYSTEM ──────────────────────────────────────────────
+var cart = []; // [{id, name, price, qty, priceNum}]
+
+function parsePrice(p){
+  var n = parseFloat(String(p).replace(/[^0-9.]/g,''));
+  return isNaN(n) ? 0 : n;
+}
+
+function getCartTotal(){
+  return cart.reduce(function(s,i){return s + i.priceNum * i.qty;}, 0);
+}
+
+function getCartQty(){
+  return cart.reduce(function(s,i){return s + i.qty;}, 0);
+}
+
+function updateCartBar(){
+  var qty = getCartQty();
+  var total = getCartTotal();
+  var bar = document.getElementById('cartBar');
+  if(qty > 0){
+    bar.classList.add('visible');
+    document.getElementById('cartCount').textContent = qty;
+    document.getElementById('cartBarItems').textContent = qty + (qty===1?' item':' items');
+    document.getElementById('cartBarTotal').textContent = 'Total: $' + total.toFixed(2);
+  } else {
+    bar.classList.remove('visible');
+  }
+}
+
+function addToCart(id, name, price){
+  var existing = cart.find(function(i){return i.id===id;});
+  if(existing){
+    existing.qty++;
+  } else {
+    cart.push({id:id, name:name, price:price, priceNum:parsePrice(price), qty:1});
+  }
+  updateCartBar();
+  updateMenuItemUI(id);
+}
+
+function removeFromCart(id){
+  var idx = cart.findIndex(function(i){return i.id===id;});
+  if(idx===-1) return;
+  cart[idx].qty--;
+  if(cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCartBar();
+  updateMenuItemUI(id);
+}
+
+function getItemQty(id){
+  var item = cart.find(function(i){return i.id===id;});
+  return item ? item.qty : 0;
+}
+
+function updateMenuItemUI(id){
+  var el = document.querySelector('.menu-item[data-item-id="'+id+'"]');
+  if(!el) return;
+  var qty = getItemQty(id);
+  var qtyNum = el.querySelector('.qty-num');
+  var indicator = el.querySelector('.add-indicator');
+  if(qty > 0){
+    el.classList.add('selected');
+    if(qtyNum) qtyNum.textContent = qty;
+    if(indicator) indicator.textContent = qty;
+  } else {
+    el.classList.remove('selected');
+    if(qtyNum) qtyNum.textContent = '1';
+    if(indicator) indicator.textContent = '0';
+  }
+}
+
+// Render cart drawer items
+function renderCartDrawer(){
+  var list = document.getElementById('cartItemsList');
+  if(cart.length === 0){
+    list.innerHTML = '<p style="color:var(--muted);text-align:center;padding:1rem;">Your cart is empty.</p>';
+  } else {
+    list.innerHTML = cart.map(function(item){
+      return '<div class="ci-row">'
+        +'<div class="ci-info"><strong>'+esc(item.name)+'</strong><span>'+esc(item.price)+' each</span></div>'
+        +'<div class="ci-qty">'
+          +'<button class="qty-btn" data-action="cart-minus" data-id="'+esc(item.id)+'">&#8722;</button>'
+          +'<span class="qty-num" style="color:var(--accent-2);font-weight:700;min-width:20px;text-align:center;">'+item.qty+'</span>'
+          +'<button class="qty-btn" data-action="cart-plus" data-id="'+esc(item.id)+'" data-name="'+esc(item.name)+'" data-price="'+esc(item.price)+'">&#43;</button>'
+        +'</div>'
+        +'<div class="ci-price">$'+(item.priceNum * item.qty).toFixed(2)+'</div>'
+        +'</div>';
+    }).join('');
+    list.querySelectorAll('[data-action="cart-minus"]').forEach(function(btn){
+      btn.addEventListener('click',function(){removeFromCart(btn.dataset.id);renderCartDrawer();});
+    });
+    list.querySelectorAll('[data-action="cart-plus"]').forEach(function(btn){
+      btn.addEventListener('click',function(){addToCart(btn.dataset.id, btn.dataset.name, btn.dataset.price);renderCartDrawer();});
+    });
+  }
+  document.getElementById('cartTotalAmt').textContent = '$'+getCartTotal().toFixed(2);
+}
+
+// open/close drawer
+document.getElementById('cartBarBtn').addEventListener('click', function(){
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartView').style.display = 'block';
+  document.getElementById('orderFormSection').classList.remove('visible');
+  document.getElementById('orderSuccess').style.display = 'none';
+  renderCartDrawer();
+});
+document.getElementById('cartClose').addEventListener('click', function(){
+  document.getElementById('cartOverlay').classList.remove('open');
+});
+document.getElementById('cartOverlay').addEventListener('click', function(e){
+  if(e.target===document.getElementById('cartOverlay')) document.getElementById('cartOverlay').classList.remove('open');
+});
+
+// proceed to form
+document.getElementById('proceedToForm').addEventListener('click', function(){
+  if(cart.length===0) return;
+  document.getElementById('cartView').style.display='none';
+  document.getElementById('orderFormSection').classList.add('visible');
+  // fill summary
+  var sum = document.getElementById('formOrderSummary');
+  sum.innerHTML = cart.map(function(i){
+    return '<div style="display:flex;justify-content:space-between;font-size:.84rem;padding:.2rem 0;">'
+      +'<span style="color:#eadfd5;">'+esc(i.name)+' x'+i.qty+'</span>'
+      +'<span style="color:var(--accent-2);font-weight:700;">$'+(i.priceNum*i.qty).toFixed(2)+'</span>'
+      +'</div>';
+  }).join('');
+  document.getElementById('formOrderTotal').textContent = '$'+getCartTotal().toFixed(2);
+});
+
+document.getElementById('backToCart').addEventListener('click', function(){
+  document.getElementById('cartView').style.display='block';
+  document.getElementById('orderFormSection').classList.remove('visible');
+});
+
+// submit order
+document.getElementById('submitOrder').addEventListener('click', function(){
+  var tableNum = document.getElementById('oTableNum').value.trim();
+  var custName = document.getElementById('oName').value.trim();
+  if(!tableNum){alert('Please enter your table number.');document.getElementById('oTableNum').focus();return;}
+  if(!custName){alert('Please enter your name.');document.getElementById('oName').focus();return;}
+  var order = {
+    id: Date.now(),
+    table: tableNum,
+    name: custName,
+    notes: document.getElementById('oNotes').value.trim(),
+    items: cart.map(function(i){return {name:i.name,price:i.price,qty:i.qty,subtotal:(i.priceNum*i.qty).toFixed(2)};}),
+    total: getCartTotal().toFixed(2),
+    submittedAt: new Date().toLocaleString(),
+    seen: false
+  };
+  if(!D.orders) D.orders=[];
+  D.orders.unshift(order);
+  saveD();
+  // show success
+  document.getElementById('orderFormSection').classList.remove('visible');
+  var suc = document.getElementById('orderSuccess');
+  suc.style.display='block';
+  document.getElementById('orderSuccessMsg').textContent = 'Order for ' + custName + ' at ' + tableNum + ' has been placed! We will bring it to you shortly.';
+  // show UPI if configured
+  var upiId = D.info && D.info.upiId ? D.info.upiId : '';
+  var upiQr = D.info && D.info.upiQr ? D.info.upiQr : '';
+  var upiSec = document.getElementById('upiPaySection');
+  if(upiId || upiQr){
+    upiSec.style.display='block';
+    document.getElementById('upiIdText').textContent = upiId;
+    document.getElementById('upiIdBox').style.display = upiId ? 'flex' : 'none';
+    var qrBox = document.getElementById('upiQrBox');
+    if(upiQr){ document.getElementById('upiQrImg').src=upiQr; qrBox.style.display='block'; }
+    else { qrBox.style.display='none'; }
+  } else {
+    upiSec.style.display='none';
+  }
+  // copy UPI button
+  var copyBtn = document.getElementById('copyUpiBtn');
+  if(copyBtn){
+    copyBtn.onclick = function(){
+      if(navigator.clipboard){ navigator.clipboard.writeText(upiId); }
+      copyBtn.textContent='Copied!';
+      setTimeout(function(){copyBtn.textContent='Copy';},2000);
+    };
+  }
+  // reset cart
+  cart=[];
+  updateCartBar();
+  // reset all menu items
+  document.querySelectorAll('.menu-item.selected').forEach(function(el){el.classList.remove('selected');});
+});
+
+// ORDERS ADMIN
+function renderOrdersAdmin(){
+  if(!D.orders) D.orders=[];
+  var list = document.getElementById('ordersList');
+  var noMsg = document.getElementById('noOrders');
+  var stats = document.getElementById('orderStats');
+  var total = D.orders.length;
+  var unseen = D.orders.filter(function(o){return !o.seen;}).length;
+  stats.innerHTML = '<div class="stat-box highlight"><strong>'+unseen+'</strong><span>New</span></div>'
+    +'<div class="stat-box"><strong>'+total+'</strong><span>Total</span></div>';
+  if(total===0){list.innerHTML='';noMsg.style.display='block';return;}
+  noMsg.style.display='none';
+  list.innerHTML = D.orders.map(function(o, i){
+    return '<div class="ord-card'+(o.seen?'':' ord-new')+'">'
+      +'<div class="ord-head">'
+        +'<div>'
+          +'<div class="ord-title">&#127869; '+esc(o.table)+' &nbsp;&#8212;&nbsp; '+esc(o.name)+'</div>'
+          +'<div class="ord-time">'+esc(o.submittedAt)+'</div>'
+        +'</div>'
+        +'<span class="ord-badge '+(o.seen?'seen':'new')+'">'+(o.seen?'Seen':'New')+'</span>'
+      +'</div>'
+      +'<div class="ord-items">'
+        +o.items.map(function(it){
+          return '<div class="ord-item-row"><span>'+esc(it.name)+' x'+it.qty+'</span><em>$'+esc(it.subtotal)+'</em></div>';
+        }).join('')
+      +'</div>'
+      +(o.notes?'<div style="font-size:.82rem;color:var(--muted);margin-bottom:.75rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:.5rem .75rem;"><strong style="color:#b0a090;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;">Notes: </strong>'+esc(o.notes)+'</div>':'')
+      +'<div class="ord-footer">'
+        +'<span class="ord-total">Total: $'+esc(o.total)+'</span>'
+        +'<div class="ord-actions">'
+          +(!o.seen?'<button class="ord-btn seen-btn" data-i="'+i+'" data-action="seenord">&#10003; Mark Seen</button>':'')
+          +'<button class="ord-btn del-btn-o" data-i="'+i+'" data-action="delord">Delete</button>'
+        +'</div>'
+      +'</div>'
+      +'</div>';
+  }).join('');
+  list.querySelectorAll('[data-action="seenord"]').forEach(function(btn){
+    btn.addEventListener('click',function(){D.orders[parseInt(btn.dataset.i)].seen=true;saveD();renderOrdersAdmin();});
+  });
+  list.querySelectorAll('[data-action="delord"]').forEach(function(btn){
+    btn.addEventListener('click',function(){if(confirm('Delete this order?')){D.orders.splice(parseInt(btn.dataset.i),1);saveD();renderOrdersAdmin();}});
+  });
+}
+
+// BOOKINGS ADMIN
+
+function renderBookingsAdmin(){
+  if(!D.bookings) D.bookings=[];
+  var list=document.getElementById('bookingsList');
+  var noMsg=document.getElementById('noBookings');
+  var stats=document.getElementById('bookingStats');
+  var total=D.bookings.length;
+  var unseen=D.bookings.filter(function(b){return !b.seen;}).length;
+  // stats
+  stats.innerHTML='<div class="stat-box highlight"><strong>'+unseen+'</strong><span>New</span></div>'
+    +'<div class="stat-box"><strong>'+total+'</strong><span>Total</span></div>';
+  if(total===0){
+    list.innerHTML='';
+    noMsg.style.display='block';
+    return;
+  }
+  noMsg.style.display='none';
+  list.innerHTML=D.bookings.map(function(b,i){
+    return '<div class="bk-card'+(b.seen?'':' new-booking')+'">'
+      +'<div class="bk-head">'
+        +'<div><div class="bk-name">'+esc(b.name)+'</div><div class="bk-date">Submitted: '+esc(b.submittedAt)+'</div></div>'
+        +'<div style="display:flex;align-items:center;gap:.5rem">'
+          +'<span class="bk-badge '+(b.seen?'seen':'new')+'">'+(b.seen?'Seen':'New')+'</span>'
+          +'<button class="del-btn" data-i="'+i+'" data-action="delbk">&#10005;</button>'
+        +'</div>'
+      +'</div>'
+      +'<div class="bk-details">'
+        +'<div class="bk-detail"><strong>Phone</strong>'+esc(b.phone)+'</div>'
+        +'<div class="bk-detail"><strong>Date</strong>'+esc(b.date)+'</div>'
+        +'<div class="bk-detail"><strong>Guests</strong>'+esc(b.guests)+'</div>'
+        +'<div class="bk-detail"><strong>Booking ID</strong>#'+esc(String(b.id).slice(-5))+'</div>'
+      +'</div>'
+      +(b.notes?'<div class="bk-notes"><strong style="font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:#b0a090;">Notes</strong> '+esc(b.notes)+'</div>':'')
+      +'<div class="bk-actions">'
+        +(!b.seen?'<button class="bk-seen-btn" data-i="'+i+'" data-action="seenbk">&#10003; Mark as Seen</button>':'')
+        +'<button class="bk-seen-btn" style="background:rgba(255,60,60,.08);border-color:rgba(255,60,60,.2);color:#f87171;" data-i="'+i+'" data-action="delbk">Delete</button>'
+      +'</div>'
+      +'</div>';
+  }).join('');
+  // bind actions
+  list.querySelectorAll('[data-action="seenbk"]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      D.bookings[parseInt(btn.dataset.i)].seen=true;
+      saveD(); renderBookingsAdmin();
+    });
+  });
+  list.querySelectorAll('[data-action="delbk"]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(confirm('Delete this reservation?')){
+        D.bookings.splice(parseInt(btn.dataset.i),1);
+        saveD(); renderBookingsAdmin();
+      }
+    });
+  });
+}
+
+function saveSetup(){
+  var binId = document.getElementById('setup-bin-id').value.trim();
+  var apiKey = document.getElementById('setup-api-key').value.trim();
+  if(!binId || !apiKey){alert('Please enter both Bin ID and API Key.');return;}
+  try{
+    localStorage.setItem('jsonbin_id', binId);
+    localStorage.setItem('jsonbin_key', apiKey);
+  }catch(e){}
+  JSONBIN_ID = binId;
+  JSONBIN_KEY = apiKey;
+  JSONBIN_URL = 'https://api.jsonbin.io/v3/b/' + JSONBIN_ID;
+  document.getElementById('setup-warning').style.display='none';
+  loadD();
+}
+
+function useOffline(){
+  document.getElementById('setup-warning').style.display='none';
+  try{var s=localStorage.getItem('cafeData');if(s)D=JSON.parse(s);}catch(e){}
+  renderSite();
+}
+
+// INIT - load from cloud first, then renderSite() is called inside loadD()
+loadD();
+// Refresh site data every 5 minutes so name/menu changes show on all devices
+setInterval(function(){
+  fetchFromCloud(function(){
+    renderSite();
+  });
+}, 5 * 60 * 1000);
+</script>
+</body>
+</html>
